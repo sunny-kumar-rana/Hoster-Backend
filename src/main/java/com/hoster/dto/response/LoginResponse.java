@@ -11,8 +11,7 @@ import lombok.Setter;
 @NoArgsConstructor
 @AllArgsConstructor
 public class LoginResponse {
-//    private String token;
+    private String token;
     private String email;
     private Role role;
-    private String message;
 }

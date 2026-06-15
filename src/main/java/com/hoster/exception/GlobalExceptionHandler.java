@@ -24,6 +24,12 @@ public class GlobalExceptionHandler {
         return new ApiResponse<>(false, exception.getMessage(), null, LocalDateTime.now());
     }
 
+    @ExceptionHandler(UnauthorizedException.class)
+    @ResponseStatus(HttpStatus.UNAUTHORIZED)
+    public ApiResponse<String> handleUnauthorized(UnauthorizedException exception){
+        return new ApiResponse<>(false, exception.getMessage(), null, LocalDateTime.now());
+    }
+
     @ExceptionHandler(MethodArgumentNotValidException.class)
     @ResponseStatus(HttpStatus.BAD_REQUEST)
     public ApiResponse<String> handleValidation(MethodArgumentNotValidException exception){

@@ -12,7 +12,7 @@ import java.util.List;
 public interface UserMapper {
 
     @Mapping(target = "passwordHash", ignore = true)
-    public User toEntity(UserRequest request);
+    User toEntity(UserRequest request);
 
     UserResponse toResponse(User user);
 

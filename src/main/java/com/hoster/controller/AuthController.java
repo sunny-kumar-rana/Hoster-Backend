@@ -5,7 +5,7 @@ import com.hoster.dto.request.UserRequest;
 import com.hoster.dto.response.ApiResponse;
 import com.hoster.dto.response.LoginResponse;
 import com.hoster.dto.response.UserResponse;
-import com.hoster.service.interfaces.UserService;
+import com.hoster.service.interfaces.AuthService;
 import jakarta.validation.Valid;
 import lombok.RequiredArgsConstructor;
 import org.springframework.web.bind.annotation.*;
@@ -17,12 +17,12 @@ import java.time.LocalDateTime;
 @RequiredArgsConstructor
 public class AuthController {
 
-    private final UserService userService;
+    private final AuthService authService;
 
     @PostMapping("/login")
     public ApiResponse<LoginResponse> login(@Valid @RequestBody LoginRequest request){
 
-        LoginResponse response = userService.login(request);
+        LoginResponse response = authService.login(request);
 
         return new ApiResponse<>(
                 true,
@@ -34,7 +34,7 @@ public class AuthController {
 
     @PostMapping("/register")
     public ApiResponse<UserResponse> createUser(@Valid @RequestBody UserRequest request){
-        UserResponse response = userService.createUser(request);
+        UserResponse response = authService.register(request);
 
         return new ApiResponse<>(
                 true,

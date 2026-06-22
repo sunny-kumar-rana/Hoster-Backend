@@ -16,7 +16,7 @@ import java.util.UUID;
 @RequiredArgsConstructor
 @RequestMapping("/api/beds")
 public class BedController {
-    private BedService bedService;
+    private final BedService bedService;
 
     @PostMapping
     public ApiResponse<BedResponse> createBed(@Valid @RequestBody BedRequest request){

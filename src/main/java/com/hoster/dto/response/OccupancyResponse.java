@@ -15,7 +15,7 @@ import java.util.UUID;
 public class OccupancyResponse {
     private UUID id;
 
-    private UUID residentid;
+    private UUID residentId;
 
     private String residentName;
 

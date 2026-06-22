@@ -38,7 +38,7 @@ public class OccupancyServiceImpl implements OccupancyService {
         Resident resident = residentRepository.findById(request.getResidentId()).orElseThrow(()-> new ResourceNotFoundException("Resident not found"));
         Bed bed = bedRepository.findById(request.getBedId()).orElseThrow(()-> new ResourceNotFoundException("Bed not found"));
 
-        if (!occupancyRepository.existsByBedAndActiveTrue(bed)){
+        if (occupancyRepository.existsByBedAndActiveTrue(bed)){
             throw new DuplicateResourceException("Bed already occupied");
         }
         if(occupancyRepository.existsByResidentAndActiveTrue(resident)){

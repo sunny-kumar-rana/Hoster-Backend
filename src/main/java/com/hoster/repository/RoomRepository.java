@@ -13,4 +13,5 @@ public interface RoomRepository extends JpaRepository<Room, UUID> {
     List<Room> findByHostel(Hostel hostel);
     List<Room> findByHostelIn(List<Hostel> hostels);
     Optional<Room> findByIdAndHostelOwner(UUID roomId, User owner);
+    long countByHostelOwner(User owner);
 }

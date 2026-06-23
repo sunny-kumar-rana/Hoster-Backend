@@ -15,7 +15,7 @@ public interface RentMapper {
     @Mapping(target = "residentId",
              source = "resident.id")
     @Mapping(target = "residentName",
-             source = "resident.name")
+             source = "resident.fullName")
     RentResponse toResponse(Rent rent);
 
     List<RentResponse> toResponseList(List<Rent> rents);

@@ -21,4 +21,6 @@ public interface OccupancyRepository extends JpaRepository<Occupancy, UUID> {
     boolean existsByResidentAndActiveTrue(Resident resident);
 
     boolean existsByBedAndActiveTrue(Bed bed);
+
+    long countByActiveTrue();
 }

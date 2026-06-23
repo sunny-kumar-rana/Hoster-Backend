@@ -15,4 +15,10 @@ public interface BedRepository extends JpaRepository<Bed, UUID> {
     Optional<Bed> findByIdAndRoomHostelOwner(UUID bedId, User owner);
 
     List<Bed> findByRoomHostelOwner(User owner);
+
+    long countByRoomHostelOwner(User owner);
+
+    long countByOccupiedTrueAndRoomHostelOwner(User Owner);
+
+    long countByOccupiedFalseAndRoomHostelOwner(User owner);
 }

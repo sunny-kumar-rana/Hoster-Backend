@@ -13,4 +13,6 @@ public interface HostelRepository extends JpaRepository<Hostel, UUID> {
     List<Hostel> findByOwner(User owner);
 
     Optional<Hostel> findByIdAndOwner(UUID hostelId, User Owner);
+
+    long countByOwner(User owner);
 }

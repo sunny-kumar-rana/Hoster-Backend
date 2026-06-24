@@ -1,6 +1,9 @@
-package com.hoster.exception;
+package com.hoster.exception.handler;
 
 import com.hoster.dto.response.ApiResponse;
+import com.hoster.exception.DuplicateResourceException;
+import com.hoster.exception.ResourceNotFoundException;
+import com.hoster.exception.UnauthorizedException;
 import org.springframework.http.HttpStatus;
 import org.springframework.web.bind.MethodArgumentNotValidException;
 import org.springframework.web.bind.annotation.ExceptionHandler;
@@ -33,7 +36,12 @@ public class GlobalExceptionHandler {
     @ExceptionHandler(MethodArgumentNotValidException.class)
     @ResponseStatus(HttpStatus.BAD_REQUEST)
     public ApiResponse<String> handleValidation(MethodArgumentNotValidException exception){
-        String error = exception.getBindingResult().getFieldError().getDefaultMessage();
+        String error = exception
+                .getBindingResult()
+                .getFieldErrors()
+                .stream().findFirst()
+                .map(fieldError -> fieldError.getDefaultMessage())
+                .orElse("Validation failed");
 
         return new ApiResponse<>(false, error, null, LocalDateTime.now());
     }

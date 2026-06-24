@@ -6,10 +6,12 @@ import com.hoster.dto.response.OccupancyResponse;
 import com.hoster.service.interfaces.OccupancyService;
 import jakarta.validation.Valid;
 import lombok.RequiredArgsConstructor;
+import org.springframework.data.domain.Page;
+import org.springframework.data.domain.Pageable;
+import org.springframework.data.web.PageableDefault;
 import org.springframework.web.bind.annotation.*;
 
 import java.time.LocalDateTime;
-import java.util.List;
 import java.util.UUID;
 
 @RestController
@@ -29,8 +31,8 @@ public class OccupancyController {
     }
 
     @GetMapping("/active")
-    public ApiResponse<List<OccupancyResponse>> getActiveOccupancy(){
-        return new ApiResponse<>(true, "Active occupancy fetched", occupancyService.getActiveOccupancies(), LocalDateTime.now());
+    public ApiResponse<Page<OccupancyResponse>> getActiveOccupancy(@PageableDefault(size = 10)Pageable pageable){
+        return new ApiResponse<>(true, "Active occupancy fetched", occupancyService.getActiveOccupancies(pageable), LocalDateTime.now());
     }
     @GetMapping("/{occupancyId}")
     public ApiResponse<OccupancyResponse> getOccupancyById(@PathVariable UUID occupancyId){

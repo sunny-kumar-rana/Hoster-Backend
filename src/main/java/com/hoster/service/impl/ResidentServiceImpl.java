@@ -9,6 +9,8 @@ import com.hoster.mapper.ResidentMapper;
 import com.hoster.repository.ResidentRepository;
 import com.hoster.service.interfaces.ResidentService;
 import lombok.RequiredArgsConstructor;
+import org.springframework.data.domain.Page;
+import org.springframework.data.domain.Pageable;
 import org.springframework.stereotype.Service;
 
 import java.time.LocalDate;
@@ -35,8 +37,19 @@ public class ResidentServiceImpl implements ResidentService {
     }
 
     @Override
-    public List<ResidentResponse> getAllResidents() {
-        return residentMapper.toResponseList(residentRepository.findAll());
+    public Page<ResidentResponse> getAllResidents(Pageable pageable) {
+        Page<Resident> residents = residentRepository.findAll(pageable);
+        return residents.map(residentMapper::toResponse);
+    }
+
+    @Override
+    public List<ResidentResponse> searchResidents(String name) {
+        return residentMapper.toResponseList(residentRepository.findByFullNameContainingIgnoreCase(name));
+    }
+
+    @Override
+    public ResidentResponse searchByAadharNumber(String aadharNumber) {
+        return residentMapper.toResponse(residentRepository.findByAadharNumber(aadharNumber).orElseThrow(()-> new ResourceNotFoundException("Resident not found")));
     }
 
     @Override

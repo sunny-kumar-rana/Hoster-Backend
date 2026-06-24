@@ -2,8 +2,9 @@ package com.hoster.service.interfaces;
 
 import com.hoster.dto.request.OccupancyRequest;
 import com.hoster.dto.response.OccupancyResponse;
+import org.springframework.data.domain.Page;
+import org.springframework.data.domain.Pageable;
 
-import java.util.List;
 import java.util.UUID;
 
 public interface OccupancyService {
@@ -14,9 +15,9 @@ public interface OccupancyService {
     OccupancyResponse checkOut(
             UUID occupancyId);
 
-    List<OccupancyResponse> getActiveOccupancies();
+    Page<OccupancyResponse> getActiveOccupancies(Pageable pageable);
 
-    List<OccupancyResponse> getOccupancyHistory();
+    Page<OccupancyResponse> getOccupancyHistory(Pageable pageable);
 
     OccupancyResponse getOccupancyById(
             UUID occupancyId);

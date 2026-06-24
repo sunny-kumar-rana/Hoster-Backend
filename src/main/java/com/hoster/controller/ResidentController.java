@@ -6,6 +6,9 @@ import com.hoster.dto.response.ResidentResponse;
 import com.hoster.service.interfaces.ResidentService;
 import jakarta.validation.Valid;
 import lombok.RequiredArgsConstructor;
+import org.springframework.data.domain.Page;
+import org.springframework.data.domain.Pageable;
+import org.springframework.data.web.PageableDefault;
 import org.springframework.web.bind.annotation.*;
 
 import java.time.LocalDateTime;
@@ -24,8 +27,18 @@ public class ResidentController {
     }
 
     @GetMapping
-    public ApiResponse<List<ResidentResponse>> getAllResidents(){
-        return new ApiResponse<>(true, "Fetched all Residents", residentService.getAllResidents(), LocalDateTime.now());
+    public ApiResponse<Page<ResidentResponse>> getAllResidents(@PageableDefault(size = 10) Pageable pageable){
+        return new ApiResponse<>(true, "Fetched all Residents", residentService.getAllResidents(pageable), LocalDateTime.now());
+    }
+
+    @GetMapping("/search")
+    public ApiResponse<List<ResidentResponse>> searchResident(@RequestParam String name){
+        return new ApiResponse<>(true, "All results for " + name +" are:", residentService.searchResidents(name), LocalDateTime.now());
+    }
+
+    @GetMapping("/aadhar/{aadharNumber}")
+    public ApiResponse<ResidentResponse> searchByAadharNumber(@RequestParam String aadharNumber){
+        return new ApiResponse<>(true, "Resident fetched", residentService.searchByAadharNumber(aadharNumber), LocalDateTime.now());
     }
 
     @GetMapping("/{residentId}")

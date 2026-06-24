@@ -15,6 +15,8 @@ import com.hoster.repository.ResidentRepository;
 import com.hoster.repository.RoomRepository;
 import com.hoster.service.interfaces.OccupancyService;
 import lombok.RequiredArgsConstructor;
+import org.springframework.data.domain.Page;
+import org.springframework.data.domain.Pageable;
 import org.springframework.stereotype.Service;
 import org.springframework.transaction.annotation.Transactional;
 
@@ -88,13 +90,15 @@ public class OccupancyServiceImpl implements OccupancyService {
     }
 
     @Override
-    public List<OccupancyResponse> getActiveOccupancies() {
-        return occupancyMapper.toResponseList(occupancyRepository.findByActiveTrue());
+    public Page<OccupancyResponse> getActiveOccupancies(Pageable pageable) {
+        Page<Occupancy> occupancies = occupancyRepository.findByActiveTrue(pageable);
+        return occupancies.map(occupancyMapper::toResponse);
     }
 
     @Override
-    public List<OccupancyResponse> getOccupancyHistory() {
-        return occupancyMapper.toResponseList(occupancyRepository.findAll());
+    public Page<OccupancyResponse> getOccupancyHistory(Pageable pageable) {
+        Page<Occupancy> occupancies = occupancyRepository.findAll(pageable);
+        return occupancies.map(occupancyMapper::toResponse);
     }
 
     @Override

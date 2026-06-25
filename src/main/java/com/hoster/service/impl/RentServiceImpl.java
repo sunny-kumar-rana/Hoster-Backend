@@ -12,6 +12,8 @@ import com.hoster.repository.RentRepository;
 import com.hoster.repository.ResidentRepository;
 import com.hoster.service.interfaces.RentService;
 import lombok.RequiredArgsConstructor;
+import org.springframework.data.domain.Page;
+import org.springframework.data.domain.Pageable;
 import org.springframework.stereotype.Service;
 
 import java.time.LocalDate;
@@ -52,12 +54,19 @@ public class RentServiceImpl implements RentService {
     }
 
     @Override
-    public List<RentResponse> getPendingRents() {
-        return rentMapper.toResponseList(rentRepository.findByStatus(PaymentStatus.PENDING));
+    public List<RentResponse> getRentsByResident(UUID residentId) {
+        return rentMapper.toResponseList(rentRepository.findByResident(residentId));
     }
 
     @Override
-    public List<RentResponse> getOverdueRents() {
-        return rentMapper.toResponseList(rentRepository.findByDueDateBeforeAndStatus(LocalDate.now(), PaymentStatus.PENDING));
+    public Page<RentResponse> getPendingRents(Pageable pageable) {
+        Page<Rent> rents = rentRepository.findByStatus(PaymentStatus.PENDING, pageable);
+        return rents.map(rentMapper::toResponse);
+    }
+
+    @Override
+    public Page<RentResponse> getOverdueRents(Pageable pageable) {
+        Page<Rent> rents = rentRepository.findByDueDateBeforeAndStatus(LocalDate.now(), PaymentStatus.PENDING, pageable);
+        return rents.map(rentMapper::toResponse);
     }
 }
